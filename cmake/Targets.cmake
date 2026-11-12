@@ -108,7 +108,11 @@ if(CFDR_BUILD_PYTHON)
         message(FATAL_ERROR "CFDR_BUILD_PYTHON requires pybind11 in ${Python_EXECUTABLE}")
     endif()
     find_package(pybind11 CONFIG REQUIRED HINTS "${_pybind11_dir}")
-    pybind11_add_module(_core NO_EXTRAS rans-uq/python/bindings.cpp)
+    pybind11_add_module(_core NO_EXTRAS
+        rans-uq/python/bindings.cpp
+        rans-uq/python/bindings_forward.cpp
+        rans-uq/python/bindings_compressible.cpp
+    )
     target_link_libraries(_core PRIVATE cfdr::incompressible cfdr::compressible cfdr::dbns)
     set(CFDR_PYTHON_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/python/cfdr" CACHE PATH
         "Build-tree Python package directory")

@@ -14,7 +14,7 @@
 // LinearSystem - stores Ax = source in a LDU (Lower-Diagonal-Upper) matrix
 // upper - owner-neighbor fluxes
 // diag - sum of magnitude of all flux coefficients
-// lower - neighbor-owner fluxes (upper but negative)
+// lower - neighbor-owner fluxes (stored independently of upper; with convection the two differ)
 // assumes one equation per cell, cells only interact with cells that it shares a face with, and
 // internal faces connect to exactly two cells
 struct LinearSystem {
@@ -168,7 +168,7 @@ inline double norm(const std::vector<double> &v) {
 // Jacobi Preconditioner
 // args:
 // A - Matrix system
-// r - residual vector (difference between observed and predicted data)
+// r - residual vector (b - Ax for the current iterate)
 // z - output vector storing preconditioned residual (z = diag(A)^-1 r)
 inline void jacobiPrecond(const LinearSystem &A, const std::vector<double> &r,
                           std::vector<double> &z) {
@@ -180,7 +180,7 @@ inline void jacobiPrecond(const LinearSystem &A, const std::vector<double> &r,
 // Solvers
 
 // Preconditioned Conjugate Gradient
-// used for large spare symmetric positive definite matrices (pressure Poisson)
+// used for large sparse symmetric positive definite matrices (pressure Poisson)
 class PCGSolver : public ILinearSolver {
     std::vector<double> r_, z_, p_, Ap_;
 

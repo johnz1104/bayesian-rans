@@ -380,9 +380,6 @@ class SIMPLESolver {
     void correctVelocity(FlowFields &f, const ScalarField &pPrime, const std::vector<double> &aP);
     void correctPressure(FlowFields &f, const ScalarField &pPrime);
 
-    // ADJOINT GROUNDWORK helper: recompute the SST closure fields of `work` from the
-    // current sst_.coeffs (computeFields + 0.1ν nuT floor) and the frozen strain |S|,
-    // exactly as the SIMPLE loop does on a turbulence-update iteration.
     DiagnosticResidual diagnosticResidualImpl(const FlowFields &state, const SSTCoefficients &theta,
                                               const std::vector<double> *suppliedFlux = nullptr);
     void diagnosticResidualInto(const FlowFields &state, const SSTCoefficients &theta,
@@ -396,5 +393,9 @@ class SIMPLESolver {
     diagnosticFluxPartials(const FlowFields &work,
                            const std::vector<SSTClosureSensitivity> &closure,
                            std::vector<double> &flux);
+    // ADJOINT GROUNDWORK helper: recompute the SST closure fields of `work` from the
+    // current sst_.coeffs (computeFields + a non-negativity clamp on nuT; the startup-only
+    // 0.1ν floor has released by convergence) and the frozen strain |S|, as the SIMPLE loop
+    // does on a turbulence-update iteration at a converged state.
     void recomputeClosure(FlowFields &work, ScalarField &Smag);
 };

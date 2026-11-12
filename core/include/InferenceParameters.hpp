@@ -12,6 +12,8 @@
 // 0: sigma_k1    1: sigma_w1    2: beta1     3: alpha1
 // 4: sigma_k2    5: sigma_w2    6: beta2     7: alpha2
 // 8: betaStar    9: a1         10: kappa
+// Code indexes θ by these positions (for example the sensitivity branch checks), so do not
+// reorder them.
 // Preset: predefined configuration of which SST parameters you want the inference algorithm to vary
 // the rest are fixed at their menter values
 

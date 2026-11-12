@@ -482,6 +482,8 @@ inline double ObservationOperator::computePressureAt(const Mesh &mesh, const Flo
 // Sub-cell interpolation of the tau_x zero-crossing (rather than snapping to a face
 // centre) makes x_sep a *differentiable* function of the flow field — a prerequisite
 // for the FD/adjoint gradient path (the discrete snap is piecewise-constant in theta).
+// PreparedObservation::evaluate repeats this crossing logic for both separation and
+// reattachment; keep the two in step.
 inline double ObservationOperator::computeSeparationPoint(const Mesh &mesh,
                                                           const FlowFields &fields, double nu,
                                                           const Observable &obs) const {
@@ -739,6 +741,8 @@ class PreparedObservation {
                 const double dynamicPressure = .5 * obs.refVelocity * obs.refVelocity;
                 output[index] = force / (dynamicPressure * obs.referenceArea);
             } else {
+                // Same crossing convention as computeSeparationPoint and
+                // computeReattachmentLength, including their no-crossing defaults.
                 const bool separation = obs.type == ObsType::SeparationPoint;
                 double value = separation || st.wallFaces.empty()
                                    ? 0
