@@ -1,4 +1,4 @@
-# bayesian-rans-uq
+# bayesian-rans
 
 Bayesian calibration of Reynolds-averaged Navier–Stokes (RANS) turbulence models tends to produce overconfident predictions: the posterior concentrates on a single best-fitting set of closure coefficients, and the reported uncertainty omits the error of the model itself, which no choice of coefficients removes and which varies between flow types (Kennedy and O'Hagan, 2001; Edeling et al., 2014; Xiao and Cinnella, 2019). This library provides an end-to-end framework for performing such calibrations and assessing their reliability. It couples a finite-volume RANS solver with observation operators and a statistical layer for sampling, importance weighting and predictive scoring. Solver convergence is checked for every evaluation, and failed solves are excluded from the posterior, so that numerical error is not mistaken for model uncertainty.
 
